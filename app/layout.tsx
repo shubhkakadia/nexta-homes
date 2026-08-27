@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Archivo, Manrope } from "next/font/google";
 import "./globals.css";
+import { SiteChrome } from "./components/SiteChrome";
 
 // The export shipped Archivo 300–700 and Manrope 300–600 as bundled woff2.
 // Both are variable fonts, so a single axis-spanning file covers every weight
@@ -27,7 +28,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${archivo.variable} ${manrope.variable} antialiased`}
     >
-      <body>{children}</body>
+      <body>
+        <SiteChrome>{children}</SiteChrome>
+      </body>
     </html>
   );
 }

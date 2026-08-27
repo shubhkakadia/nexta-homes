@@ -3,11 +3,10 @@
 import { About } from "./components/About";
 import { BuildForm } from "./components/BuildForm";
 import { Featured } from "./components/Featured";
-import { Header } from "./components/Header";
 import { Hero } from "./components/Hero";
 import { Homes } from "./components/Homes";
 import { Process } from "./components/Process";
-import { SiteFooter } from "./components/SiteFooter";
+import { Splash } from "./components/Splash";
 import { Testimonials } from "./components/Testimonials";
 import { Why } from "./components/Why";
 import { useHeroScrub } from "./hooks/useHeroScrub";
@@ -23,7 +22,8 @@ export default function Home() {
 
   return (
     <div style={{ position: "relative", width: "100%" }}>
-      <Header headerRef={refs.headerRef} logoRef={refs.logoRef} />
+      {/* Canvas defaults: enabled, speed 1. */}
+      <Splash />
       <Hero
         heroRef={refs.heroRef}
         videoRef={refs.videoRef}
@@ -40,7 +40,6 @@ export default function Home() {
       <Featured parallaxRef={refs.parallaxRef} />
       <Testimonials />
       <BuildForm />
-      <SiteFooter />
     </div>
   );
 }

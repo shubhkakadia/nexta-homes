@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 import { ImageSlot } from "./ImageSlot";
 import { ARCHIVO } from "./tokens";
 
@@ -58,18 +60,42 @@ export function Homes() {
               Recently completed
             </h2>
           </div>
-          <p
+          <div
             style={{
-              margin: 0,
+              display: "flex",
+              flexDirection: "column",
+              gap: "18px",
               maxWidth: "340px",
-              fontSize: "15px",
-              lineHeight: 1.65,
-              color: "#6f6e75",
             }}
           >
-            A selection of homes built across the eastern suburbs, the Hills and
-            the coast.
-          </p>
+            <p
+              style={{
+                margin: 0,
+                fontSize: "15px",
+                lineHeight: 1.65,
+                color: "#6f6e75",
+              }}
+            >
+              A selection of homes built across the eastern suburbs, the Hills
+              and the coast.
+            </p>
+            <Link
+              className="nx-viewall"
+              href="/homes"
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                gap: "10px",
+                fontSize: "12px",
+                letterSpacing: ".16em",
+                textTransform: "uppercase",
+                fontWeight: 600,
+                color: "#17161a",
+              }}
+            >
+              View all homes <span style={{ color: "#f26722" }}>→</span>
+            </Link>
+          </div>
         </div>
 
         <div

@@ -168,7 +168,10 @@ export function BuildForm() {
               }}
               style={{
                 display: "grid",
-                gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 200px), 1fr))",
+                // 240px, not 200px: at 200 the tablet's single-column layout
+                // gave the form three cramped fields per row and stranded the
+                // fourth. This holds it to two.
+                gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 240px), 1fr))",
                 gap: "22px",
               }}
             >

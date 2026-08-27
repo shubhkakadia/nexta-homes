@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, type RefObject } from "react";
 
+import { useHeaderRefs } from "../components/HeaderRefs";
+
 /**
  * Scroll-scrubbed hero, ported from the DCLogic component of the Nexta Homes
  * design-canvas export.
@@ -35,9 +37,45 @@ export interface HeroScrubRefs {
   railFillRef: RefObject<HTMLDivElement | null>;
   railLabelRef: RefObject<HTMLDivElement | null>;
   hintRef: RefObject<HTMLDivElement | null>;
-  headerRef: RefObject<HTMLElement | null>;
-  logoRef: RefObject<HTMLImageElement | null>;
   parallaxRef: RefObject<HTMLDivElement | null>;
+}
+
+/**
+ * Writes the header's light/dark theme.
+ *
+ * Only the homepage needs it: every other route renders the solid header
+ * variant, which is styled entirely from props. Kept imperative because it runs
+ * off scroll progress, and matched on [data-nav] rather than on href — since the
+ * nav went multi-page the hrefs are a mix of routes and anchors.
+ */
+function applyHeaderTheme(
+  header: HTMLElement | null,
+  logo: HTMLImageElement | null,
+  light: boolean,
+) {
+  if (!header) return;
+  header.style.background = light ? "rgba(246,244,241,.88)" : "transparent";
+  header.style.backdropFilter = light ? "saturate(1.4) blur(14px)" : "none";
+  header.style.boxShadow = light ? "0 1px 0 rgba(23,22,26,.1)" : "none";
+  header.style.paddingTop = light ? "14px" : "20px";
+  header.style.paddingBottom = light ? "14px" : "20px";
+  if (logo) logo.style.filter = light ? "none" : "brightness(0) invert(1)";
+
+  // The burger is a <button>, so the link loop below never reaches it. Its bars
+  // are drawn in currentColor.
+  const burger = header.querySelector<HTMLElement>("[data-burger]");
+  if (burger) burger.style.color = light ? "#17161a" : "#fff";
+
+  header.querySelectorAll<HTMLAnchorElement>("a[data-nav]").forEach((a) => {
+    if (a.hasAttribute("data-cta")) {
+      a.style.borderColor = light
+        ? "rgba(23,22,26,.28)"
+        : "rgba(255,255,255,.32)";
+      a.style.color = light ? "#17161a" : "#fff";
+    } else {
+      a.style.color = light ? "#55545a" : "rgba(255,255,255,.72)";
+    }
+  });
 }
 
 /** Scrub fraction each caption is fully visible between. */
@@ -78,9 +116,10 @@ export function useHeroScrub(options: HeroScrubOptions = {}): HeroScrubRefs {
   const railFillRef = useRef<HTMLDivElement | null>(null);
   const railLabelRef = useRef<HTMLDivElement | null>(null);
   const hintRef = useRef<HTMLDivElement | null>(null);
-  const headerRef = useRef<HTMLElement | null>(null);
-  const logoRef = useRef<HTMLImageElement | null>(null);
   const parallaxRef = useRef<HTMLDivElement | null>(null);
+
+  // Owned by the layout chrome, not by this hook: the header outlives the page.
+  const { headerRef, logoRef } = useHeaderRefs();
 
   // Live option values, read inside the animation loop without re-running it.
   const opts = useRef({
@@ -156,34 +195,13 @@ export function useHeroScrub(options: HeroScrubOptions = {}): HeroScrubRefs {
       st.featuredEl = document.getElementById("featured");
     };
 
+    // The theme itself is written by the shared helper; this hook only decides
+    // WHEN, from scrub progress. Interior routes decide from their own dark
+    // band in useHeaderTheme — either way there is one writer per route.
     const setHeaderTheme = (light: boolean) => {
       if (st.lightHeader === light) return;
       st.lightHeader = light;
-      const h = headerRef.current;
-      if (!h) return;
-      h.style.background = light ? "rgba(246,244,241,.88)" : "transparent";
-      h.style.backdropFilter = light ? "saturate(1.4) blur(14px)" : "none";
-      h.style.boxShadow = light ? "0 1px 0 rgba(23,22,26,.1)" : "none";
-      h.style.paddingTop = light ? "14px" : "20px";
-      h.style.paddingBottom = light ? "14px" : "20px";
-      if (logoRef.current) {
-        logoRef.current.style.filter = light
-          ? "none"
-          : "brightness(0) invert(1)";
-      }
-      h.querySelectorAll<HTMLAnchorElement>('a[href^="#"]').forEach((a) => {
-        const cta = a.getAttribute("href") === "#build";
-        if (cta) {
-          a.style.borderColor = light
-            ? "rgba(23,22,26,.28)"
-            : "rgba(255,255,255,.32)";
-          a.style.color = light ? "#17161a" : "#fff";
-        } else if (a.querySelector("img")) {
-          return;
-        } else {
-          a.style.color = light ? "#55545a" : "rgba(255,255,255,.72)";
-        }
-      });
+      applyHeaderTheme(headerRef.current, logoRef.current, light);
     };
 
     const measure = () => {
@@ -295,33 +313,6 @@ export function useHeroScrub(options: HeroScrubOptions = {}): HeroScrubRefs {
       }
     };
 
-    let io: IntersectionObserver | null = null;
-    const observeReveals = () => {
-      const nodes = Array.from(
-        document.querySelectorAll<HTMLElement>("[data-reveal]"),
-      );
-      nodes.forEach((n, i) => {
-        n.style.transform = "translateY(30px)";
-        n.style.transition =
-          "opacity 1000ms cubic-bezier(.16,1,.3,1), transform 1000ms cubic-bezier(.16,1,.3,1)";
-        n.style.transitionDelay = (i % 3) * 90 + "ms";
-        n.style.willChange = "opacity, transform";
-      });
-      io = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((e) => {
-            if (!e.isIntersecting) return;
-            const el = e.target as HTMLElement;
-            el.style.opacity = "1";
-            el.style.transform = "translateY(0)";
-            io?.unobserve(e.target);
-          });
-        },
-        { rootMargin: "0px 0px -12% 0px", threshold: 0.08 },
-      );
-      nodes.forEach((n) => io?.observe(n));
-    };
-
     let raf = 0;
     const loop = (ts?: number) => {
       raf = requestAnimationFrame(loop);
@@ -362,7 +353,6 @@ export function useHeroScrub(options: HeroScrubOptions = {}): HeroScrubRefs {
     };
 
     applyHeroLength();
-    observeReveals();
     initVideo();
 
     const onScroll = () => {
@@ -386,13 +376,14 @@ export function useHeroScrub(options: HeroScrubOptions = {}): HeroScrubRefs {
       video?.removeEventListener("loadedmetadata", onMeta);
       video?.removeEventListener("seeked", release);
       cancelAnimationFrame(raf);
-      io?.disconnect();
       api.current = null;
       // Effects run twice in React dev; leave nothing behind that would make
       // the second mount start from a stale header theme.
       st.lightHeader = null;
     };
-  }, []);
+    // Both are context refs, stable for the life of the provider — listed to
+    // satisfy the lint rule, not because this effect can re-run.
+  }, [headerRef, logoRef]);
 
   // Was componentDidUpdate: re-apply when the tuning options change.
   const first = useRef(true);
@@ -418,8 +409,6 @@ export function useHeroScrub(options: HeroScrubOptions = {}): HeroScrubRefs {
     railFillRef,
     railLabelRef,
     hintRef,
-    headerRef,
-    logoRef,
     parallaxRef,
   };
 }

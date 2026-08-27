@@ -14,9 +14,12 @@ export function Featured({
   return (
     <section
       id="featured"
+      // svh, not dvh: this section sits in normal flow, so tying it to the
+      // live viewport would shuffle everything below it each time the mobile
+      // URL bar slides away. Height comes from the class for the vh fallback.
+      className="nx-featured"
       style={{
         position: "relative",
-        height: "clamp(560px, 100vh, 1000px)",
         overflow: "hidden",
         background: "#17161a",
       }}

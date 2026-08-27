@@ -29,7 +29,8 @@ export function Process() {
           alignItems: "start",
         }}
       >
-        <div style={{ position: "sticky", top: "120px" }}>
+        {/* Unpinned below 768px — see .nx-process-intro. */}
+        <div className="nx-process-intro" style={{ position: "sticky", top: "120px" }}>
           <p
             style={{
               margin: "0 0 24px",
@@ -77,7 +78,9 @@ export function Process() {
               style={{
                 opacity: 0,
                 display: "grid",
-                gridTemplateColumns: "76px 1fr",
+                // The stage number gives up most of its gutter on narrow
+                // screens so the copy keeps a readable measure.
+                gridTemplateColumns: "clamp(38px, 8vw, 76px) 1fr",
                 gap: "clamp(16px, 2vw, 30px)",
                 padding: "34px 0",
                 borderTop: "1px solid rgba(255,255,255,.14)",

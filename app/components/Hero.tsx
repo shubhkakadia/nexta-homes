@@ -39,14 +39,18 @@ export function Hero({
   return (
     <section
       id="top"
+      // Tells useHeaderTheme to stand down: on this route the scrub decides
+      // when the bar stops being transparent.
+      data-hero="1"
       ref={heroRef}
       style={{ position: "relative", width: "100%", background: "#0d0d0f" }}
     >
       <div
+        // Height comes from .nx-hero-sticky so it can fall back from dvh to vh.
+        className="nx-hero-sticky"
         style={{
           position: "sticky",
           top: 0,
-          height: "100vh",
           width: "100%",
           overflow: "hidden",
         }}
@@ -247,6 +251,7 @@ export function Hero({
 
         <div
           ref={hintRef}
+          className="nx-hero-hint"
           style={{
             position: "absolute",
             bottom: "34px",

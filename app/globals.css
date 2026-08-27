@@ -20,10 +20,28 @@ body {
   color: #17161a;
   font-family: var(--font-manrope), system-ui, sans-serif;
   overflow-x: hidden;
+  /* `clip` does the same job without turning the body into a scroll container,
+     which is what breaks `position: sticky` — the hero's whole mechanism — on
+     iOS Safari. The `hidden` line above stays as the fallback. */
+  overflow-x: clip;
 }
 
 * {
   box-sizing: border-box;
+}
+
+/* Nothing may push the page wider than the phone it is being read on. */
+img,
+video,
+svg {
+  max-width: 100%;
+}
+
+/* The header is fixed, so an in-page jump would otherwise land its target
+   underneath the bar. */
+section[id],
+footer[id] {
+  scroll-margin-top: 92px;
 }
 
 a {
@@ -80,9 +98,62 @@ select {
   }
 }
 
+/* Opening splash — see app/components/Splash.tsx. Every delay in that component
+   is scaled by --nx-sp, so one value re-times the whole sequence. */
+@keyframes nx-sp-logo {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.985);
+    filter: brightness(0) invert(1) blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: brightness(0) invert(1) blur(0);
+  }
+}
+
+@keyframes nx-sp-draw {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes nx-sp-cap {
+  from {
+    opacity: 0;
+    letter-spacing: 0.5em;
+  }
+  to {
+    opacity: 0.58;
+    letter-spacing: 0.34em;
+  }
+}
+
+@keyframes nx-sp-out {
+  to {
+    opacity: 0;
+    transform: translateY(-14px);
+  }
+}
+
+@keyframes nx-sp-lift {
+  to {
+    transform: translateY(-101%);
+  }
+}
+
 /* Header nav links and the two contact links in #build. */
 .nx-navlink:hover {
   color: #f79420 !important;
+}
+
+/* "View all homes", under the Recently completed intro. */
+.nx-viewall:hover {
+  color: #f26722 !important;
 }
 
 /* Header "Start Your Build" call to action. */
@@ -118,4 +189,270 @@ select {
 
 [data-card]:hover [data-arrow] {
   transform: translateX(8px);
+}
+
+/* ---------------------------------------------------------------------------
+   Full-height sections.
+
+   Each pair declares vh first as the fallback, then the dynamic/small unit for
+   browsers that support it. On mobile `100vh` is the LARGE viewport — taller
+   than what is actually on screen while the URL bar is showing — so a plain vh
+   hero hides its own bottom edge behind the browser chrome.
+--------------------------------------------------------------------------- */
+
+.nx-hero-sticky {
+  height: 100vh;
+  /* Sticky and pinned, so it can track the live viewport without disturbing
+     anything in flow below it. */
+  height: 100dvh;
+}
+
+.nx-featured {
+  height: clamp(560px, 100vh, 1000px);
+  height: clamp(560px, 100svh, 1000px);
+}
+
+/* ---------------------------------------------------------------------------
+   Mobile navigation.
+
+   The burger and the drawer are styled entirely here — neither carries inline
+   styles, so none of these rules need !important. The burger inherits its bar
+   colour from `color`, which useHeroScrub writes on [data-burger] alongside the
+   rest of the header theme.
+--------------------------------------------------------------------------- */
+
+.nx-burger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  /* 44px square: the minimum comfortable touch target. */
+  width: 44px;
+  height: 44px;
+  margin-right: -10px;
+  padding: 0;
+  background: none;
+  border: 0;
+  color: #fff;
+  cursor: pointer;
+  transition: color 480ms ease;
+}
+
+.nx-burger span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  margin: 0 auto;
+  background: currentColor;
+  transition: transform 320ms cubic-bezier(0.16, 1, 0.3, 1), opacity 200ms;
+}
+
+.nx-burger[data-open] span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.nx-burger[data-open] span:nth-child(2) {
+  opacity: 0;
+}
+
+.nx-burger[data-open] span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+.nx-drawer {
+  position: fixed;
+  inset: 0;
+  /* Under the header (z-90) so the bar — and the burger that closes this —
+     stay visible and clickable on top of the panel. */
+  z-index: 80;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 96px clamp(24px, 7vw, 48px) 40px;
+  background: #17161a;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-12px);
+  transition: opacity 320ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 320ms cubic-bezier(0.16, 1, 0.3, 1), visibility 320ms;
+}
+
+.nx-drawer[data-open] {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.nx-drawer-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.nx-drawer-link {
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  color: #fff;
+  font-family: var(--font-archivo), sans-serif;
+  font-size: clamp(28px, 8vw, 40px);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  transition: color 300ms;
+}
+
+.nx-drawer-link:hover,
+.nx-drawer-link:active {
+  color: #f79420;
+}
+
+.nx-drawer-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 32px;
+  padding: 19px 28px;
+  background: #f26722;
+  border: 1px solid #f26722;
+  border-radius: 2px;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.nx-drawer-cta:hover {
+  color: #fff;
+}
+
+.nx-drawer-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 36px;
+  padding-top: 26px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.nx-drawer-meta a {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.nx-drawer-meta a:hover {
+  color: #f79420;
+}
+
+/* ---------------------------------------------------------------------------
+   Breakpoints.
+
+   Every rule below overrides a property the element also carries as an inline
+   style, so each one needs !important to win.
+--------------------------------------------------------------------------- */
+
+/* Phones — swap the inline nav for the drawer. */
+@media (max-width: 767px) {
+  .nx-nav {
+    display: none !important;
+  }
+
+  .nx-burger {
+    display: flex;
+  }
+
+  /* The pinned intro would hold most of a phone screen while the five stages
+     scrolled past it. */
+  .nx-process-intro {
+    position: static !important;
+  }
+
+  /* Scroll lock for the open drawer. Deliberately CSS rather than an effect
+     writing body.style.overflow: scoped to the media query, it releases itself
+     the instant the viewport outgrows the drawer — a rotation into landscape
+     on a large phone, say — instead of freezing the page with the burger that
+     would have unlocked it no longer rendered.
+
+     `clip`, not `hidden`, for the reason given on the base body rule. Browsers
+     without :has() simply scroll behind the panel. */
+  body:has(.nx-drawer[data-open]) {
+    overflow: clip;
+  }
+}
+
+/* Belt and braces: whatever the drawer's React state says, it may never cover
+   a viewport wide enough to show the real nav. */
+@media (min-width: 768px) {
+  .nx-drawer {
+    display: none;
+  }
+}
+
+/* Short landscape phones: the hero captions and the scroll hint collide. */
+@media (max-height: 520px) and (orientation: landscape) {
+  .nx-hero-hint {
+    display: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nx-drawer,
+  .nx-burger span {
+    transition-duration: 1ms;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Interior pages (/about, /homes, /process, /journal, /contact).
+
+   These carry the sticky light header rather than the homepage's transparent
+   one, so nothing here is written by useHeroScrub. The !important flags are for
+   elements that also carry the same property as an inline style.
+--------------------------------------------------------------------------- */
+
+/* Solid button on a dark band. The interior pages invert to white on hover,
+   where the homepage's form button goes to near-black — hence a second class
+   rather than reusing .nx-submit. */
+.nx-primary:hover {
+  background: #fff !important;
+  color: #17161a !important;
+  transform: translateY(-2px);
+}
+
+/* Tiles in a hairline grid: the process stage strip, the contact details. */
+.nx-tile:hover {
+  background: #efece8 !important;
+  color: #17161a !important;
+}
+
+/* Filter chips on /homes and /journal. Their selected state is written inline,
+   so only the resting hover belongs here. */
+.nx-chip[aria-pressed="false"]:hover {
+  border-color: #17161a !important;
+  color: #17161a !important;
+}
+
+/* "View all homes" on the homepage, "All journal entries" on an article. */
+.nx-viewall:hover,
+.nx-back:hover {
+  color: #f26722 !important;
+}
+
+/* The About team grid: three across, two under 900px, one under 620. */
+.nx-team {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+@media (max-width: 900px) {
+  .nx-team {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 620px) {
+  .nx-team {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
