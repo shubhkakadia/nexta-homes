@@ -1,26 +1,121 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* ---------------------------------------------------------------------------
+   Ported from the Nexta Homes design-canvas export. The page is styled with
+   inline styles throughout; this file carries only what an inline style cannot
+   express — resets, keyframes, and :hover / :focus states.
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+   The hover/focus rules need !important because every element they target
+   already carries the same property as an inline style (and the header's nav
+   links are rewritten inline on every theme flip by useHeroScrub).
+--------------------------------------------------------------------------- */
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  background: #f6f4f1;
+  color: #17161a;
+  font-family: var(--font-manrope), system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+a {
+  color: #f26722;
+  text-decoration: none;
+}
+
+a:hover {
+  color: #17161a;
+}
+
+::selection {
+  background: #f79420;
+  color: #fff;
+}
+
+input,
+textarea,
+button,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+@keyframes nx-rise {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes nx-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes nx-scrub {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translateY(10px);
+    opacity: 1;
+  }
+}
+
+/* Header nav links and the two contact links in #build. */
+.nx-navlink:hover {
+  color: #f79420 !important;
+}
+
+/* Header "Start Your Build" call to action. */
+.nx-cta:hover {
+  background: #f26722 !important;
+  border-color: #f26722 !important;
+  color: #fff !important;
+}
+
+/* Contact form submit. */
+.nx-submit:hover {
+  background: #17161a !important;
+  transform: translateY(-2px);
+}
+
+/* Outlined "Contact Nexta Homes" link beside the submit. */
+.nx-ghost:hover {
+  border-color: #f79420 !important;
+  color: #f79420 !important;
+}
+
+/* Form fields: underline picks up the accent on focus. */
+.nx-field:focus {
+  border-bottom-color: #f79420 !important;
+}
+
+/* Project card hover. The canvas ran these off mouseenter/mouseleave
+   listeners; neither target carries an inline transform, so plain CSS does it
+   without JavaScript. */
+[data-card]:hover [data-cardimg] {
+  transform: scale(1.04);
+}
+
+[data-card]:hover [data-arrow] {
+  transform: translateX(8px);
 }
