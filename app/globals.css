@@ -156,21 +156,36 @@ select {
   color: #f26722 !important;
 }
 
-/* Header "Start Your Build" call to action. */
+/* Header "Start Your Build" call to action. The fill itself is the ripple's
+   job now (app/components/ripple.ts) — this only brings the border in to meet
+   it. The label is left alone deliberately: it is white over the hero and dark
+   over the solid bar, and both read against the orange, whereas forcing it to
+   white would blank it out over the light header for as long as the circle
+   took to arrive. */
 .nx-cta:hover {
-  background: #f26722 !important;
   border-color: #f26722 !important;
+}
+
+/* A CTA the ripple has not claimed keeps the original instant fill. */
+.nx-cta:not([data-ripple]):hover {
+  background: #f26722 !important;
   color: #fff !important;
 }
 
-/* Contact form submit. */
+/* Contact form submit. The ripple sweeps the near-black in; the label is white
+   already and stays white, so nothing else has to change. */
 .nx-submit:hover {
-  background: #17161a !important;
   transform: translateY(-2px);
 }
 
-/* Outlined "Contact Nexta Homes" link beside the submit. */
-.nx-ghost:hover {
+.nx-submit:not([data-ripple]):hover {
+  background: #17161a !important;
+}
+
+/* Outlined "Contact Nexta Homes" link beside the submit. Where the ripple is
+   attached it draws both the ring and the label in the ink colour itself, so
+   the instant flip is scoped to buttons it has not claimed. */
+.nx-ghost:not([data-ripple]):hover {
   border-color: #f79420 !important;
   color: #f79420 !important;
 }
@@ -414,11 +429,19 @@ select {
 
 /* Solid button on a dark band. The interior pages invert to white on hover,
    where the homepage's form button goes to near-black — hence a second class
-   rather than reusing .nx-submit. */
+   rather than reusing .nx-submit.
+
+   Both the white and the dark label are the ripple's to reveal — it carries
+   its own copy of the label in ink, clipped to the same circle. Transitioning
+   `color` here instead would wash the label out: the fill arrives in a circle,
+   and half a label cannot be two colours at once. */
 .nx-primary:hover {
+  transform: translateY(-2px);
+}
+
+.nx-primary:not([data-ripple]):hover {
   background: #fff !important;
   color: #17161a !important;
-  transform: translateY(-2px);
 }
 
 /* Tiles in a hairline grid: the process stage strip, the contact details. */

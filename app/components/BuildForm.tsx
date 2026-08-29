@@ -239,6 +239,8 @@ export function BuildForm() {
                 <button
                   type="submit"
                   className="nx-submit"
+                  data-ripple="1"
+                  data-ripple-color="#17161a"
                   style={{
                     display: "inline-flex",
                     alignItems: "center",
@@ -260,6 +262,8 @@ export function BuildForm() {
                 </button>
                 <a
                   className="nx-ghost"
+                  data-ripple="1"
+                  data-ripple-ink="#f79420"
                   href="mailto:hello@nextahomes.com.au"
                   style={{
                     display: "inline-flex",

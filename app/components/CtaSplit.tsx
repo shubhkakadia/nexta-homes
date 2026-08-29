@@ -57,6 +57,9 @@ export function CtaSplit({
         <div style={{ display: "flex", flexWrap: "wrap", gap: "16px" }}>
           <Link
             className="nx-primary"
+            data-ripple="1"
+            data-ripple-color="#fff"
+            data-ripple-ink="#17161a"
             href={primary.href}
             style={{
               display: "inline-flex",
@@ -79,6 +82,8 @@ export function CtaSplit({
             external(secondary.href) ? (
               <a
                 className="nx-ghost"
+                data-ripple="1"
+                data-ripple-ink="#f79420"
                 href={secondary.href}
                 style={GHOST}
               >
@@ -87,6 +92,8 @@ export function CtaSplit({
             ) : (
               <Link
                 className="nx-ghost"
+                data-ripple="1"
+                data-ripple-ink="#f79420"
                 href={secondary.href}
                 style={GHOST}
               >

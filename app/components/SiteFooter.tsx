@@ -53,14 +53,14 @@ export function SiteFooter() {
           target="_blank"
           rel="noopener noreferrer"
           style={{
-            color: "rgba(255,255,255,.35)",
-            fontSize: "11px",
+            color: "rgba(255,255,255,.6)",
+            fontSize: "13px",
             letterSpacing: ".08em",
             textTransform: "uppercase",
             textDecoration: "none",
           }}
         >
-          Developed by Shubh Kakadia
+          Developed by <span style={{ color: "#f26722" }}>Shubh Kakadia</span>
         </a>
       </div>
     </footer>

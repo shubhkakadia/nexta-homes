@@ -170,6 +170,8 @@ export function Header({ variant }: { variant: HeaderVariant }) {
           <Link
             data-nav="1"
             data-cta="1"
+            data-ripple="1"
+            data-ripple-color="#f26722"
             className="nx-cta"
             href={NAV_CTA.href}
             style={{

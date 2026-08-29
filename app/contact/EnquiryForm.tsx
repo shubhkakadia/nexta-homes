@@ -125,6 +125,8 @@ export function EnquiryForm() {
         <button
           type="button"
           className="nx-ghost"
+          data-ripple="1"
+          data-ripple-ink="#f79420"
           onClick={() => setSent(false)}
           style={{
             padding: "15px 30px",
@@ -207,6 +209,9 @@ export function EnquiryForm() {
         <button
           type="submit"
           className="nx-primary"
+          data-ripple="1"
+          data-ripple-color="#fff"
+          data-ripple-ink="#17161a"
           style={{
             display: "inline-flex",
             alignItems: "center",
