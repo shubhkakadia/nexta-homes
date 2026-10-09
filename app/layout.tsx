@@ -17,9 +17,9 @@ const manrope = Manrope({
 });
 
 export const metadata: Metadata = {
-  title: "Nexta Homes — Building More Than Homes",
+  title: "[Company Name] — Building More Than Homes",
   description:
-    "Nexta Homes builds custom residential homes across Adelaide. Thoughtfully designed. Precisely built.",
+    "[Company Name] builds custom residential homes across Adelaide. Thoughtfully designed. Precisely built.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

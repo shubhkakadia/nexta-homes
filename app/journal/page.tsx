@@ -5,7 +5,7 @@ import { CtaSplit } from "../components/CtaSplit";
 import { ARCHIVO } from "../components/tokens";
 
 export const metadata: Metadata = {
-  title: "Journal — Nexta Homes",
+  title: "Journal — [Company Name]",
   description:
     "What we have learned building in Adelaide — costs, materials, council, and the decisions that matter more than people expect.",
 };

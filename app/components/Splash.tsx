@@ -86,8 +86,8 @@ export function Splash({
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src="/logo.png"
-          alt="Nexta Homes"
+          src="/logo-placeholder.svg"
+          alt="[Company Name]"
           style={{
             display: "block",
             height: "clamp(38px, 5vw, 54px)",

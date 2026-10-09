@@ -45,7 +45,7 @@ export function About() {
               fontWeight: 600,
             }}
           >
-            About Nexta Homes
+            About [Company Name]
           </p>
           <h2
             style={{
@@ -74,7 +74,7 @@ export function About() {
           }}
         >
           <p style={body}>
-            Nexta Homes builds custom residential homes across Adelaide. We work
+            [Company Name] builds custom residential homes across Adelaide. We work
             with a small number of clients at a time so every decision — siting,
             structure, materials, finish — gets the attention it deserves.
           </p>

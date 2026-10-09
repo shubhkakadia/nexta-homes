@@ -103,7 +103,7 @@ export function Hero({
                 fontWeight: 600,
               }}
             >
-              Nexta Homes &nbsp;·&nbsp; Adelaide
+              [Company Name] &nbsp;·&nbsp; Adelaide
             </p>
             <h1
               style={{
@@ -189,7 +189,7 @@ export function Hero({
                 color: "#fff",
               }}
             >
-              Welcome to Nexta Homes
+              Welcome to [Company Name]
             </h2>
             <p style={{ ...captionCopy, color: "rgba(255,255,255,.74)" }}>
               Homes designed around the way you live.

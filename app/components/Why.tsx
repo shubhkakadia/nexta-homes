@@ -30,7 +30,7 @@ export function Why() {
               fontWeight: 600,
             }}
           >
-            Why Nexta Homes
+            Why [Company Name]
           </p>
           <h2
             style={{

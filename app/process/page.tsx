@@ -7,7 +7,7 @@ import { ARCHIVO } from "../components/tokens";
 import { STAGES } from "../data/process";
 
 export const metadata: Metadata = {
-  title: "Process — Nexta Homes",
+  title: "Process — [Company Name]",
   description:
     "Five stages, from the first site walk to the day you get the keys. Nothing moves forward until the stage before it is genuinely finished.",
 };

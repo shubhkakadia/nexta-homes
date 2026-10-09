@@ -119,8 +119,8 @@ export function Header({ variant }: { variant: HeaderVariant }) {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             ref={logoRef}
-            src="/logo.png"
-            alt="Nexta Homes"
+            src="/logo-placeholder.svg"
+            alt="[Company Name]"
             style={{
               display: "block",
               height: hero ? "40px" : "38px",
@@ -243,7 +243,7 @@ export function Header({ variant }: { variant: HeaderVariant }) {
             {NAV_CTA.label}
           </Link>
           <div className="nx-drawer-meta">
-            <a href="mailto:hello@nextahomes.com.au">hello@nextahomes.com.au</a>
+            <a href="mailto:hello@example.com">hello@example.com</a>
             <a href="tel:+61800000000">(08) 0000 0000</a>
             <span>Adelaide, South Australia</span>
           </div>

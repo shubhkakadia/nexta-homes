@@ -20,9 +20,9 @@ export async function generateMetadata(
 ): Promise<Metadata> {
   const { slug } = await props.params;
   const post = getPost(slug);
-  if (!post) return { title: "Entry not found — Nexta Homes" };
+  if (!post) return { title: "Entry not found — [Company Name]" };
   return {
-    title: `${post.title} — Nexta Homes`,
+    title: `${post.title} — [Company Name]`,
     description: post.excerpt,
   };
 }

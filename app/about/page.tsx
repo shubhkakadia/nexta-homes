@@ -6,9 +6,9 @@ import { ImageSlot } from "../components/ImageSlot";
 import { ARCHIVO } from "../components/tokens";
 
 export const metadata: Metadata = {
-  title: "About — Nexta Homes",
+  title: "About — [Company Name]",
   description:
-    "Nexta Homes takes on a limited number of builds each year across Adelaide, so the person who quotes your home is the person on site.",
+    "[Company Name] takes on a limited number of builds each year across Adelaide, so the person who quotes your home is the person on site.",
 };
 
 const PRINCIPLES = [
@@ -70,7 +70,7 @@ export default function AboutPage() {
               fontWeight: 600,
             }}
           >
-            About Nexta Homes
+            About [Company Name]
           </p>
           <h1
             style={{
@@ -157,7 +157,7 @@ export default function AboutPage() {
                 textWrap: "pretty",
               }}
             >
-              Nexta Homes was started to build residential homes the way they
+              [Company Name] was started to build residential homes the way they
               should be built — properly documented, properly supervised, and
               handed over finished.
             </p>
@@ -176,7 +176,7 @@ export default function AboutPage() {
             </p>
             <p style={bodyCopy}>
               The same carpenters, concreters, electricians and cabinetmakers
-              work on every Nexta build. They know our standard, we know their
+              work on every [Company Name] build. They know our standard, we know their
               work, and the quality shows in the parts of a home you don&apos;t
               see.
             </p>

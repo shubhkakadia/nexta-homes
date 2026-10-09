@@ -5,7 +5,7 @@ import { useEffect, useRef, type RefObject } from "react";
 import { useHeaderRefs } from "../components/HeaderRefs";
 
 /**
- * Scroll-scrubbed hero, ported from the DCLogic component of the Nexta Homes
+ * Scroll-scrubbed hero, ported from the DCLogic component of the
  * design-canvas export.
  *
  * The hero is a tall section with a sticky 100vh viewport inside it. Scroll

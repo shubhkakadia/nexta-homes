@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 /* ---------------------------------------------------------------------------
-   Ported from the Nexta Homes design-canvas export. The page is styled with
+   Ported from the design-canvas export. The page is styled with
    inline styles throughout; this file carries only what an inline style cannot
    express — resets, keyframes, and :hover / :focus states.
 
@@ -182,7 +182,7 @@ select {
   background: #17161a !important;
 }
 
-/* Outlined "Contact Nexta Homes" link beside the submit. Where the ripple is
+/* Outlined "Contact [Company Name]" link beside the submit. Where the ripple is
    attached it draws both the ring and the label in the ink colour itself, so
    the instant flip is scoped to buttons it has not claimed. */
 .nx-ghost:not([data-ripple]):hover {

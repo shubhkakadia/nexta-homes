@@ -20,8 +20,8 @@ export function SiteFooter() {
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src="/logo.png"
-          alt="Nexta Homes"
+          src="/logo-placeholder.svg"
+          alt="[Company Name]"
           style={{
             height: "34px",
             width: "auto",
@@ -37,7 +37,7 @@ export function SiteFooter() {
             textTransform: "uppercase",
           }}
         >
-          © 2026 Nexta Homes &nbsp;·&nbsp; Adelaide, SA &nbsp;·&nbsp; Builder
+          © 2026 [Company Name] &nbsp;·&nbsp; Adelaide, SA &nbsp;·&nbsp; Builder
           licence [number]
         </p>
       </div>

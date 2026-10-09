@@ -6,7 +6,7 @@ import { ImageSlot } from "../components/ImageSlot";
 import { ARCHIVO } from "../components/tokens";
 
 export const metadata: Metadata = {
-  title: "Our Homes — Nexta Homes",
+  title: "Our Homes — [Company Name]",
   description:
     "Custom homes, knock-down rebuilds and renovations built across Adelaide — the eastern suburbs, the inner north, the Hills and the coast.",
 };
@@ -106,8 +106,8 @@ export default function HomesPage() {
         title="Seen one you like? Let's talk about yours."
         primary={{ href: "/contact#enquiry", label: "Start Your Project" }}
         secondary={{
-          href: "mailto:hello@nextahomes.com.au",
-          label: "Contact Nexta Homes",
+          href: "mailto:hello@example.com",
+          label: "Contact [Company Name]",
         }}
       />
     </div>

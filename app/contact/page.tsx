@@ -5,7 +5,7 @@ import { ImageSlot } from "../components/ImageSlot";
 import { ARCHIVO } from "../components/tokens";
 
 export const metadata: Metadata = {
-  title: "Contact — Nexta Homes",
+  title: "Contact — [Company Name]",
   description:
     "Send through the block, the brief and roughly where your budget sits. We'll come back within two business days with an honest read.",
 };
@@ -138,13 +138,13 @@ export default function ContactPage() {
             <p style={DETAIL_VALUE}>[08 0000 0000]</p>
           </a>
           <a
-            href="mailto:hello@nextahomes.com.au"
+            href="mailto:hello@example.com"
             data-reveal="1"
             className="nx-tile"
             style={{ ...TILE, color: "#17161a", transition: "background 300ms" }}
           >
             <p style={DETAIL_LABEL}>Email</p>
-            <p style={DETAIL_VALUE}>[hello@nextahomes.com.au]</p>
+            <p style={DETAIL_VALUE}>[hello@example.com]</p>
           </a>
           <div data-reveal="1" style={TILE}>
             <p style={DETAIL_LABEL}>Office</p>

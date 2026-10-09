@@ -103,10 +103,10 @@ export function BuildForm() {
           >
             <a
               className="nx-navlink"
-              href="mailto:hello@nextahomes.com.au"
+              href="mailto:hello@example.com"
               style={{ fontSize: "15px", color: "rgba(255,255,255,.8)" }}
             >
-              hello@nextahomes.com.au
+              hello@example.com
             </a>
             <a
               className="nx-navlink"
@@ -264,7 +264,7 @@ export function BuildForm() {
                   className="nx-ghost"
                   data-ripple="1"
                   data-ripple-ink="#f79420"
-                  href="mailto:hello@nextahomes.com.au"
+                  href="mailto:hello@example.com"
                   style={{
                     display: "inline-flex",
                     alignItems: "center",
@@ -280,7 +280,7 @@ export function BuildForm() {
                     transition: "border-color 320ms, color 320ms",
                   }}
                 >
-                  Contact Nexta Homes
+                  Contact [Company Name]
                 </a>
               </div>
             </form>
